@@ -125,7 +125,9 @@ class TransformerPageController extends PageController {
 
   int? getRealItemCount() {
     if (itemCount == 0) return 0;
-    return loop ? itemCount + kMaxValue : itemCount;
+    // Unbounded when looping: Flutter asserts that the scroll extent is a multiple
+    // of the page extent, which rounding breaks with billions of pages.
+    return loop ? null : itemCount;
   }
 
   static int _getRenderIndexFromRealIndex(
